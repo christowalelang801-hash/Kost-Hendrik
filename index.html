@@ -680,8 +680,8 @@
     // =========================================================================
     // 1. KONFIGURASI API SUPABASE (TEMPEL PROJECT URL & ANON KEY ANDA DI SINI)
     // =========================================================================
-    const SUPABASE_URL = "https://jkyqjeuemvfnkaogwefd.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_lQieQFre0scSwJDMRY28tA_wtWlMjUR";
+    const SUPABASE_URL = "https://ISI_PROJECT_URL_ANDA.supabase.co";
+    const SUPABASE_ANON_KEY = "ISI_ANON_PUBLIC_KEY_ANDA";
 
     const isSupabaseConfigured =
       SUPABASE_URL.startsWith("https://") &&
@@ -915,8 +915,7 @@
         year: "numeric"
       });
       return appState.settings.waTemplate
-        .replace(/\n/g, "
-")
+        .replace(/\n/g, "\n")
         .replace(/{nama}/g, tenant.name)
         .replace(/{kamar}/g, room ? room.number : "-")
         .replace(/{nominal}/g, formatRupiah(room ? room.price : 0))
@@ -972,8 +971,7 @@
       document.getElementById("header-brand-title").textContent = appState.settings.kosName || "Manajemen Kos";
       document.getElementById("set-kos-name").value = appState.settings.kosName || "";
       document.getElementById("set-bank-info").value = appState.settings.bankInfo || "";
-      document.getElementById("set-wa-template").value = (appState.settings.waTemplate || "").replace(/\n/g, "
-");
+      document.getElementById("set-wa-template").value = (appState.settings.waTemplate || "").replace(/\n/g, "\n");
 
       renderDashboard();
       renderRooms();
